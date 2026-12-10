@@ -172,7 +172,7 @@
 
             <!-- 体調＆水分 -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- 心身の体調チェック（パターンB：6つの具体的な選択肢） -->
+                <!-- 心身の体調チェック（6つの具体的な選択肢） -->
                 <div class="bg-white border-4 border-emerald-600 rounded-3xl p-4 shadow-md space-y-2 text-slate-900">
                     <div class="flex justify-between items-center border-b-2 border-emerald-100 pb-2">
                         <span class="text-lg font-black text-emerald-950 flex items-center">
@@ -402,15 +402,17 @@
                         <div id="janken-result-msg" class="text-xl font-black text-emerald-700 min-h-[30px]"></div>
                     </div>
 
-                    <!-- 5. 数字タッチ -->
+                    <!-- 5. 数字タッチ（特大サイズ表示に改良） -->
                     <div id="game-numbers-container" class="w-full text-center space-y-4 hidden">
                         <div class="flex justify-between items-center bg-purple-50 p-3 rounded-2xl border border-purple-200">
                             <span class="font-extrabold text-purple-900">🧠 数字タッチ</span>
                             <span class="font-bold text-sm text-purple-800">本日達成: <span id="numbers-current-done" class="text-lg font-black text-purple-950">0</span> / <span id="numbers-target-val" class="text-lg font-black text-purple-950">1</span> 回</span>
                         </div>
-                        <div class="text-xl font-black">「<span id="target-number" class="text-3xl text-red-600">1</span>」を押してください！</div>
-                        <div id="numbers-grid" class="grid grid-cols-3 gap-3 max-w-xs mx-auto"></div>
-                        <button onclick="initNumbersGame()" class="mt-2 bg-slate-200 text-slate-800 px-6 py-2 rounded-xl font-bold">やりなおす</button>
+                        <div class="text-2xl md:text-3xl font-black py-1">
+                            「<span id="target-number" class="text-4xl md:text-5xl text-red-600 mx-1">1</span>」を押してください！
+                        </div>
+                        <div id="numbers-grid" class="grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto"></div>
+                        <button onclick="initNumbersGame()" class="mt-4 bg-slate-200 hover:bg-slate-300 text-slate-800 px-8 py-3 rounded-2xl font-bold text-lg">やりなおす</button>
                     </div>
 
                 </div>
@@ -1327,7 +1329,7 @@
             setTimeout(nextJankenRound, 1500);
         }
 
-        /* 5. 数字タッチ */
+        /* 5. 数字タッチ（特大ボタン・特大文字） */
         let currentTargetNum = 1;
 
         function initNumbersGame() {
@@ -1338,7 +1340,7 @@
             grid.innerHTML = '';
             [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5).forEach(n => {
                 const btn = document.createElement('button');
-                btn.className = "bg-purple-600 text-white font-black text-3xl py-3 rounded-2xl shadow";
+                btn.className = "bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-black text-5xl md:text-6xl py-6 md:py-8 rounded-3xl shadow-lg border-4 border-purple-900 transition-transform";
                 btn.innerText = n;
                 btn.onclick = () => handleNumberClick(n, btn);
                 grid.appendChild(btn);
@@ -1348,7 +1350,7 @@
         function handleNumberClick(n, btnElement) {
             if (n === currentTargetNum) {
                 btnElement.disabled = true;
-                btnElement.className = "bg-slate-300 text-slate-400 font-black text-3xl py-3 rounded-2xl";
+                btnElement.className = "bg-slate-200 text-slate-400 font-black text-5xl md:text-6xl py-6 md:py-8 rounded-3xl border-4 border-slate-300";
                 currentTargetNum++;
                 if (currentTargetNum > 6) {
                     speakText("パーフェクト！");
